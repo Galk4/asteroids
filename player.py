@@ -13,8 +13,8 @@ class Player(CircleShape):
         b = self.position - forward * self.radius - right
         c = self.position - forward * self.radius + right
         return [a, b, c]
-    def draw(self, screen: pygame.Surface, color: str, points: list, line_width: int ) -> None:
-        pygame.draw.polygon(screen, color, points, line_width)
+    def draw(self, screen: pygame.Surface) -> None:
+        pygame.draw.polygon(screen, "white", self.triangle(), LINE_WIDTH)
     def rotate(self, dt: float) -> None:
         self.rotation += PLAYER_TURN_SPEED * dt
     def update(self, dt: float) -> None:
